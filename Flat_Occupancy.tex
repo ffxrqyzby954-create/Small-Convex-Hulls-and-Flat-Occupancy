@@ -1,0 +1,257 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\author{Zhouding Liu}
+\date{}
+\hypersetup{pdftitle={Simultaneous bounds for small convex hulls and flat occupancy},pdfauthor={Zhouding Liu}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\cube}{[0,1]^d}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\title[Small convex hulls and flat occupancy]{Simultaneous bounds for small convex hulls and flat occupancy}
+\subjclass[2020]{Primary 52C10. Secondary 05C65, 05D40, 52C17}
+\keywords{Heilbronn's problem, convex hull, tube occupancy, linear hypergraph}
+\begin{document}
+\begin{abstract}
+We construct $n$ points in the unit cube in dimension $d$ for which every $s$ points span a convex hull of volume at least a constant times
+$(n^{1-s}\log n)^{1/(1+|d-s+1|)}$, simultaneously for $3\le s\le K$ with $K$ fixed. This answers a question of Lefmann, including the range $s>d+1$. The same configuration satisfies lower bounds for the distance of each tuple from every affine flat. For fixed $k$ the resulting lower bound in Carbery's discrete tube problem gains a factor $(\log N)^{1/k}$ over the elementary power bound. We prove a conditional estimate for completing a tuple near a graph. To apply it to volumes we discard a small number of tuples on which two successive minors are small.
+\end{abstract}
+\maketitle
+
+\section{The configuration}
+
+How small a convex body can contain $s$ of $n$ points in the unit cube? For fixed $s$ this question includes Heilbronn's triangle problem. A different restriction on the shape of the body leads to Carbery's problem of placing points so that every thin tube contains few of them. We give a single configuration for both questions, allowing all dimensions of the approximating flat.
+
+For $S\subset\cube$ of size $s$ put $r=\min(d,s-1)$ and write
+\[
+ V(S)=\vol_r(\conv S),\qquad
+ W_j(S)=\inf_F\max_{z\in S}\dist(z,F),
+\]
+where $F$ ranges over the affine $j$-flats in $\R^d$. We take $V(S)=0$ when $\dim\conv S<r$. Set $L_s=n^{1-s}\log n$.
+
+\begin{theorem}\label{main}
+Fix $d\ge2$ and $K\ge3$. For each $n\ge K$ there is a set $P$ of $n$ points in $\cube$ such that every $S\subset P$ of size $3\le s\le K$ satisfies
+\begin{align}
+ V(S)&\gg L_s^{1/(1+|d-s+1|)}, \label{volume}\\
+ W_j(S)&\gg L_s^{1/((d-j)(s-j-1))}\qquad(1\le j<\min(d,s-1)).\label{width}
+\end{align}
+The constants depend only on $d$ and $K$.
+\end{theorem}
+
+Lefmann \cite[final section]{AAIM} asked for a simultaneous logarithmic improvement of the volume bounds for all $3\le s\le K$. He obtained the planar result \cite{square} and gave the simultaneous simplex bounds for $K\le d+1$ in \cite[Theorem~3.2]{EC}. See also \cite{EJC} and the discussion of random point sets in \cite{BHLO}. The range of particular interest in \eqref{volume} is $d\ge3$ and $s>d+1$. For example, in three dimensions one can require every tetrahedron to have volume $\gg n^{-3}\log n$ and every five points to span volume $\gg n^{-2}\sqrt{\log n}$. No optimality is asserted. In the planar triangle problem alone a power improvement is known \cite{triangle}. The question for growing $s$ has a different scale, as in Chazelle's work on range searching \cite{Ch}.
+
+A bound on the volume gives a bound on the width since $V(S)\ll W_j(S)^{r-j}$. For $j<r-1$, \eqref{width} is stronger. For example, four points in the three-dimensional configuration have distance at least a constant times $(n^{-3}\log n)^{1/4}$ from the best fitting line, in the maximum norm over the four errors.
+
+\begin{corollary}\label{tubes}
+Let $A_d(N,k)$ denote the maximum number of $1$-separated points in a cube of side $N$ with at most $k$ points in any tube of unit width. For fixed $d,k\ge2$,
+\[
+ A_d(N,k)\gg_{d,k} N^{(d-1)(1-1/k)}(\log N)^{1/k}.
+\]
+\end{corollary}
+
+\begin{proof}
+Take $s=K=k+1$, $j=1$, and $n$ the integer part of a sufficiently small constant times the right hand side. Then $N W_1(S)>2$ for every $S$ of size $k+1$. After dilation by $N$, each unit ball contains at most $k$ points, so a maximal $1$-separated subset retains at least $n/k$ points.
+\end{proof}
+
+Carbery \cite[Theorem~2]{Car} obtains the power in Corollary~\ref{tubes} with estimates uniform in a range of $k$. The logarithmic gain here concerns fixed $k$. The planar estimate already follows from the convex hull bound in \cite{square}, and the case $k=2$ follows from triangle areas. The continuous measure problem was treated by Orponen \cite{Orp}.
+
+\section{Completing a tuple near a graph}
+
+We first give a count which does not involve volumes. Fix $s$ and $1\le j<\min(d,s-1)$, put $c=d-j$, and permute the coordinates so that a point has the form $(x,y)\in[0,1]^j\times[0,1]^c$. Write $u(x)=(1,x_1,\ldots,x_j)^{\mathsf T}$ and $b=j+1$. For a fixed large constant $B=B(d,K)$ let $\cB(w)$ be the event that the $s$ points satisfy
+\begin{equation}\label{graph}
+ \|y_i-Au(x_i)\|_\infty\le w \quad(1\le i\le s)
+ \qquad\text{for some } A\in[-B,B]^{c\times b}.
+\end{equation}
+In all estimates the points are independent uniform points of the cube unless specified otherwise.
+
+For $0<\theta<1$, call the projected tuple regular if for each $2\le h\le b$, every $h$ of the vectors $u(x_i)$ have determinant of absolute value at least $\theta$ in their first $h$ coordinates. This tests the projections of \emph{all} possible intersections of two tuples.
+
+\begin{lemma}\label{count}
+For $0<w\le1$ we have
+\begin{align}
+ \PP(\cB(w))&\ll w^{c(s-b)},\label{full}\\
+ \PP(\cB(w)\text{ and irregular})&\ll w^{c(s-b)}\theta^{1/2}.\label{irregular}
+\end{align}
+If any $\ell$ of the points are prescribed, $2\le\ell<s$, then
+\begin{equation}\label{cond}
+ \PP(\cB(w)\text{ and regular}\mid\text{prescribed points})
+ \ll \theta^{-c}w^{c(s-b-(\ell-b)_+)}.
+\end{equation}
+The last estimate is uniform in the prescribed values.
+\end{lemma}
+
+\begin{proof}
+If \eqref{graph} holds, the set of matrices in the box enlarged by one satisfying the inequalities with right side $(b+1)w$ has measure at least $w^{cb}$. Integrate over these matrices. Given the $x_i$, the probability for each free $y_i$ is $O(w^c)$. This proves \eqref{full} even conditionally on all $x_i$.
+
+For a specified minor of order $h$, subtract the first column from the others. Its absolute value is a product of $h-1$ distances, each from a uniform point of $[0,1]^{h-1}$ to the affine span of its predecessors. Conditionally on the predecessors the probability of distance at most $t$ is $O(t)$, by containment in a slab. Thus the inverse square root of the minor has bounded expectation by successive conditioning. Markov's inequality and the finite union bound give \eqref{irregular}.
+
+Now put $h=\min(\ell,b)$. Fix the last $b-h$ entries in each row of $A$. The constraints from the first $h$ prescribed points restrict the other entries of that row to a set of volume $O(w^h/\theta)$ by the determinant condition. If the condition fails, regularity is impossible. The matrix integral is therefore bounded by
+\[
+ Cw^{-cb}(w^h/\theta)^c w^{c(s-\ell)},
+\]
+as required.
+\end{proof}
+
+Every tuple with $W_j\le w$ satisfies \eqref{graph} with $Cw$ in place of $w$ for one of finitely many coordinate choices. Indeed, choose a largest absolute $j$-row minor of a basis for the direction of the flat. In those coordinates the slope has entries bounded by one by Cramer's rule. The flat comes within $2w$ of the cube, which bounds the constant term.
+
+\section{Two successive minors}
+
+For a tuple $z_0,\ldots,z_{s-1}$ let $X$ be the $d\times(s-1)$ matrix with columns $z_i-z_0$, $i\ge1$. Write $M_p(X)$ for the largest absolute minor of order $p$. Put
+\[
+ a=s-1,\qquad r=\min(a,d),\qquad q=1+|d-a|.
+\]
+By the simplex volume formula $M_r(X)\le r! V(S)$. We use a fixed ordering of the points when forming $X$.
+
+\begin{lemma}\label{consec}
+For $0<v,\delta\le1$,
+\[
+ \PP(M_r\le v)\ll v^q,\qquad
+ \PP(M_r\le v,\ M_{r-1}\le\delta)\ll v^q\delta^{1/2}.
+\]
+If $M_r\le v$ and $M_{r-1}>\delta$, then in some coordinate choice \eqref{graph} holds with $j=r-1$ and $w=Cv/\delta$.
+\end{lemma}
+
+\begin{proof}
+Condition on $z_0$. The joint density of the entries of $X$ is bounded by a constant times the density of independent standard normals, since all entries lie in $[-1,1]$. Transpose the Gaussian matrix if necessary to obtain $r$ columns in dimension $D=\max(a,d)$. The product of the first $p$ successive orthogonal distances is the $p$-volume of the first $p$ columns. By Cauchy--Binet it is at most $C M_p$. The distances are independent, with chi distributions of degrees $D,D-1,\ldots,q$. If $U$ is the product of the first $r-1$, then $\E U^{-q-1/2}<\infty$. The last distance has distribution function bounded by $Ct^q$ at $t>0$. Hence the joint probability is at most
+\[
+ Cv^q\E [U^{-q}\ind_{\{U\le C\delta\}}]\ll v^q\delta^{1/2}.
+\]
+Dropping the indicator gives the first assertion.
+
+For the geometric assertion take a minor attaining $M_{r-1}$. The columns of this minor, interpreted as full columns of $X$, span the direction of an affine graph through $z_0$ over its row coordinates. Its slope entries are bounded by one. For any other column, each residual coordinate is, up to sign, the minor obtained by adjoining that column and the corresponding row, divided by the chosen minor. This proves the claim.
+\end{proof}
+
+\section{Selection}
+
+We use the following form of the independent set theorem for linear hypergraphs \cite[Theorem~4]{square}, \cite{LL}. Suppose a hypergraph on $m$ vertices has edges of sizes $3,\ldots,K$ and any two distinct edges meet in at most one vertex. If its numbers of edges $e_s$ satisfy
+\begin{equation}\label{average}
+ s e_s/m\le T^{s-1}(\log T)^{(K-s)/(K-1)}\qquad(3\le s\le K)
+\end{equation}
+for $T$ sufficiently large, it has an independent set of size at least
+$c_K(m/T)(\log T)^{1/(K-1)}$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $n$ large. For each $s$ declare a tuple forbidden if either
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item in some coordinate choice it satisfies \eqref{graph} for one of the stated $j$ with $w=\lambda L_s^{1/[c(s-b)]}$, or
+\item $M_r\le v=\lambda L_s^{1/q}$.
+\end{itemize}
+Here $0<\lambda<1$ will be fixed last. A tuple avoiding both conditions has the claimed bounds. Lemmas~\ref{count} and \ref{consec} show that the probability of a forbidden tuple is at most $C\lambda L_s$.
+
+\smallskip
+\noindent\emph{Exceptional tuples.}
+Set $\theta=n^{-\gamma}$ and $\delta=n^{-\rho}$. Choose small positive rational exponents so that
+\[
+ d\gamma+dK\rho<1/(4K),\qquad dK\rho<\gamma/4,\qquad \rho<\gamma.
+\]
+Call an occurrence of the first condition exceptional if the corresponding projection is irregular. For the second condition declare an exception if $M_{r-1}\le\delta$ or if the graph supplied by Lemma~\ref{consec} has an irregular projection. Break ties in that lemma by a fixed rule. A tuple with any exceptional occurrence is exceptional. The probability of exception is
+\begin{equation}\label{exceptions}
+ \ll L_s(\theta^{1/2}+\delta^{1/2}+\delta^{-q}\theta^{1/2})
+ \ll L_s n^{-\rho/2}.
+\end{equation}
+Indeed, for $j=r-1$ one has $c(s-b)=q$, so the enlarged width $Cv/\delta$ in \eqref{irregular} costs only $\delta^{-q}$.
+
+\smallskip
+\noindent\emph{Intersections.}
+Prescribe $\ell$ points of a tuple of size $s$, where $2\le\ell<s$. For each graph in the two conditions we can use \eqref{cond} at width at most $C\delta^{-1} L_s^{1/[c(s-b)]}$. The saving in the exponent of $n$ before the losses from $\delta,\theta$ and the logarithm is
+\begin{equation}\label{gain}
+ (s-1)\left(1-\frac{(\ell-b)_+}{s-b}\right)-(s-\ell)
+ =
+ \begin{cases}
+ \ell-1,&\ell\le b,\\
+ (b-1)(s-\ell)/(s-b),&\ell>b.
+ \end{cases}
+\end{equation}
+This is at least $1/K$, since $b\ge2$. Consequently the conditional probability of a forbidden, nonexceptional tuple is at most $C n^{-(s-\ell)-1/(2K)}$, uniformly in the prescribed points.
+
+Choose $M=\lceil n^{1+\beta}\rceil$ independent points, with $0<\beta<\rho/(10K)$. The expected number of exceptional tuples is $o(M)$ by \eqref{exceptions}. For distinct forbidden, nonexceptional tuples of sizes $t\le s$ sharing $\ell\ge2$ indices, first expose the smaller tuple. Since $\ell<s$, the expected number of such pairs for fixed $t,s,\ell$ is
+\[
+ \ll M^{t+s-\ell} L_t n^{-(s-\ell)-1/(2K)}=o(M).
+\]
+This includes containment of the smaller tuple in the larger one. We count a set of indices just once even if it violates several conditions.
+
+\smallskip
+\noindent\emph{The remaining hypergraph.}
+By Markov's inequality we can choose a sample with at most $M/2$ exceptions and intersecting pairs of the kinds just counted, in total, and with at most $C_K'\lambda M^s L_s$ forbidden sets of each size $s$, where the constant may also depend on $d$. Delete one point from each exception and one common point from each such pair. The forbidden sets on the remaining $m\ge M/2$ vertices form a linear hypergraph. Their average degrees are bounded by
+\[
+ C\lambda (M/n)^{s-1}\log n.
+\]
+Set $T=\tau(M/n)(\log n)^{1/(K-1)}$. Since $\log T\sim\beta\log n$, we can first choose $\tau>0$ small enough that the independent set bound is at least $n$, then choose $\lambda>0$ sufficiently small for \eqref{average} to hold at every size. Any $n$ points of that independent set suffice. The finitely many smaller $n$ are covered by general position after reducing the constants.
+\end{proof}
+
+\begin{example}
+For five points in $\R^3$ one can see the role of the two thresholds explicitly. A forbidden volume has $v=\lambda n^{-2}(\log n)^{1/2}$. On the event that every two-row minor has size at most $\delta$, the joint estimate in Lemma~\ref{consec} saves a factor of $\delta^{1/2}$ in the count of forbidden volumes. Otherwise the five points lie within vertical error $Cv/\delta$ of a plane. When two such nonexceptional tuples share four points, three of the common projections determine the plane up to a set of parameters of volume $O((v/\delta)^3/\theta)$. The fifth point then costs $O(v/(\delta\theta))$ in conditional probability by \eqref{cond}. This is $o(n^{-1})$, which is the saving needed when there is just one free point.
+\end{example}
+
+\begin{remark}[Finite construction]\label{algorithm}
+For fixed $d,K$ the selection can be made deterministic in polynomial time. Here are details of the reduction to the algorithmic form of the linear hypergraph theorem in \cite[Theorem~4]{square}. Use rational $\beta$ and round the positive thresholds to dyadic numbers within factors of two. Replace the uniform sample by the centres of mesh cubes of side $1/\lceil n^A\rceil$, for a sufficiently large fixed integer $A$, sampled independently. Couple to the original points by rounding. All minors in the proof change by $O(n^{-A})$, and graph residuals at a fixed admissible matrix change by the same order. Thus every upper estimate remains valid up to constants. In \eqref{exceptions} one uses the union over all coordinate choices with the enlarged graph tolerance and irregularity threshold, so stability of the maximizing minor is unnecessary. For \eqref{cond} keep prescribed grid points fixed and round only free points, using $\theta/2$ for regularity. Count coincidences of grid points as additional exceptions, of expectation $O(M^2 n^{-Ad})$.
+
+For clarity, form a sum of counts divided by their respective budgets, $M/2$ for all deletions together and $C'\lambda M^s L_s$ for forbidden sets of size $s$. Use dyadic approximations for the budgets as well. Its expectation is less than one for $C'$ large and $n$ large. Each summand before aggregation involves at most $2K$ sample positions. Its conditional expectation can be evaluated by enumeration on the grid, testing \eqref{graph} by linear feasibility in bounded dimension. Fix the sample positions successively without increasing the conditional expectation, and then perform the deletions and independent set selection. All enumerations have polynomial size for fixed $d,K$.
+\end{remark}
+
+\newpage
+\section{Polynomial graphs}
+
+The role of $b$ in \eqref{gain} is the number of coefficients in one equation for the graph. The same count works for a fixed polynomial space.
+
+\begin{corollary}
+Fix finitely many choices of $1\le j<d$, a degree $p\ge1$ and a coefficient bound $B$. Put $b=\binom{j+p}{p}$. In Theorem~\ref{main} one can require, for every such choice and $b<s\le K$, that
+\[
+ \max_{z\in S}\dist(z,\operatorname{graph} f)
+ \gg L_s^{1/((d-j)(s-b))}
+\]
+for every polynomial map $f:\R^j\to\R^{d-j}$ of degree at most $p$ with coefficients bounded in absolute value by $B$, in any permutation of the coordinates. The constants may depend on the added data.
+\end{corollary}
+
+\begin{proof}
+Use all monomials of degree at most $p$ for $u$, beginning with $1$. The determinants of the first $h$ evaluation coordinates at $h$ points are nonzero polynomials in the points, since independent functions have evaluation vectors spanning the full space. A fixed nonzero polynomial on a cube has sublevel measure $O(\theta^\xi)$ for some $\xi>0$. Indeed, choose a direction where its leading homogeneous part is nonzero. On each parallel line the leading coefficient is a fixed nonzero number, so factorization over $\C$ bounds the sublevel length by $O(\theta^{1/D})$ for degree $D>0$. Constant polynomials are immediate.
+
+Thus \eqref{irregular} holds with a positive power in place of $1/2$. The bounds \eqref{full} and \eqref{cond} are unchanged. Add these graph events to the first condition in the selection proof, taking $\rho$ smaller if necessary so that $\gamma\xi>\rho/2$ for all new minors. Formula \eqref{gain} still applies. Bounded derivatives on $[-1,2]^j$ convert distance to the graph into a bound for the vertical residual whenever the distance is small.
+\end{proof}
+
+For instance, in the plane take $j=1$ and $p=2$. One may exclude four points in the $c n^{-3}\log n$ neighbourhood of any graph $y=a_0+a_1x+a_2x^2$ with $|a_i|\le1$, while keeping every four-point convex hull of area $\gg n^{-3/2}\sqrt{\log n}$. Here $c>0$ is sufficiently small. The three interpolation conditions on a quadratic account for the exponent in the first estimate.
+
+\begin{thebibliography}{99}
+\bibitem{BHLO} F. Benevides, C. Hoppen, H. Lefmann and K. Odermann, On Heilbronn triangle-type problems in higher dimensions, \emph{Acta Math. Univ. Comenian.} \textbf{88} (2019), 443--450.
+\bibitem{Car} A. Carbery, Large sets with limited tube occupancy, \emph{J. Lond. Math. Soc.} (2) \textbf{79} (2009), 529--543.
+\bibitem{Ch} B. Chazelle, Lower bounds on the complexity of polytope range searching, \emph{J. Amer. Math. Soc.} \textbf{2} (1989), 637--666.
+\bibitem{LL} S. J. Lee and H. Lefmann, On the independence number of non-uniform uncrowded hypergraphs, \emph{Discrete Math.} \textbf{343} (2020), 111964.
+\bibitem{AAIM} H. Lefmann, Distributions of points and large convex hulls of $k$ points, in \emph{Algorithmic Aspects in Information and Management}, Lecture Notes in Comput. Sci. \textbf{4041}, Springer, 2006, 173--184.
+\bibitem{EC} H. Lefmann, Generalizations of Heilbronn's triangle problem, \emph{Electron. Notes Discrete Math.} \textbf{29} (2007), 553--557.
+\bibitem{square} H. Lefmann, Point sets in the unit square and large areas of convex hulls of subsets of points, \emph{J. Comb. Optim.} \textbf{16} (2008), 182--195.
+\bibitem{EJC} H. Lefmann, Generalizations of Heilbronn's triangle problem, \emph{European J. Combin.} \textbf{30} (2009), 1686--1695.
+\bibitem{triangle} OpenAI, A power improvement in the Heilbronn triangle lower bound, preprint, September 2026, \href{https://github.com/openai/math/tree/main/preprints/A-power-improvement-in-the-Heilbronn-triangle-lower-bound-September-25-2026}{public manuscript}.
+\bibitem{Orp} T. Orponen, On the tube occupancy of sets in $\R^d$, \emph{Int. Math. Res. Not. IMRN} \textbf{2015} (2015), 9815--9831.
+\end{thebibliography}
+\end{document}
